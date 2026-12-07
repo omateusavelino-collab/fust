@@ -69,6 +69,11 @@ def main():
         "bn_prov": bn_prov or antigo.get("bn_prov", {}),
         "campos": status,
     }
+    # sem mudança nos dados -> mantém a data da leitura anterior (evita commit diário à toa)
+    if antigo:
+        sem_data = lambda d: {k: v for k, v in d.items() if k != "extraido_em"}  # noqa: E731
+        if sem_data(antigo) == sem_data(out):
+            out["extraido_em"] = antigo["extraido_em"]
     saida.parent.mkdir(parents=True, exist_ok=True)
     saida.write_text(json.dumps(out, ensure_ascii=False, indent=2), "utf-8")
     ok = sum(s["status"] == "ok" for s in status.values())
