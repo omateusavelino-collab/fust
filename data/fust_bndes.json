@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "extraido_em": "2026-12-07T17:07:44+00:00",
+  "extraido_em": "2026-12-07T17:21:56+00:00",
   "fonte": {
     "nome": "Painel FUST — BNDES (Power BI)",
     "url": "https://app.powerbi.com/view?r=eyJrIjoiM2I5NDliYjktYTlmNy00ZDZmLTgwODYtOWIwYjZkOGZiOTA5IiwidCI6IjdlMjMyNGM2LTY5MjUtNDI3ZS1iNTZkLTRlNmVkYTE2NzUyYSJ9",
@@ -46,7 +46,26 @@
     "erbs": 618,
     "favelas": 702,
     "escolas": 3396,
-    "rurais": 21
+    "rurais": 21,
+    "porte": [
+      {
+        "n": "Média",
+        "v": 334
+      },
+      {
+        "n": "Pequena",
+        "v": 285
+      },
+      {
+        "n": "Grande",
+        "v": 15
+      },
+      {
+        "n": "Micro",
+        "v": 6
+      }
+    ],
+    "mpme": 0.9765625
   },
   "bn_uf": {
     "AC": 609068.7799999999,
@@ -319,10 +338,6 @@
         "agentes"
       ]
     },
-    "porte": {
-      "tipo": "candidato",
-      "status": "pendente"
-    },
     "aprov_por_programa": {
       "tipo": "candidato",
       "status": "ok",
@@ -379,9 +394,13 @@
         "rurais"
       ]
     },
-    "acessos": {
+    "porte": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "mpme",
+        "porte"
+      ]
     }
   }
 }
