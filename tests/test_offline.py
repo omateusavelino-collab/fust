@@ -49,9 +49,11 @@ def test_extracao_completa():
 
 
 def test_parsers_candidatos():
+    r = campos.p_porte([["Média", 349], ["Pequena", 289], ["Grande", 15], ["Micro", 7]])
+    assert r["porte"][0] == {"n": "Média", "v": 349}
     r = campos.p_porte([[349, "Média"], [289, "Pequena"], [15, "Grande"], [7, "Micro"]])
     assert r["porte"][0] == {"n": "Média", "v": 349} and round(r["mpme"], 3) == 0.977
-    assert campos.p_acessos([[797212]]) == {"acessos": 797212}
+    assert decode({"dsr": {"DataShapes": []}}) == []
     import datetime as dt
     ms = int(dt.datetime(2024, 5, 1, tzinfo=dt.timezone.utc).timestamp() * 1000)
     assert campos.p_aprov_data([[ms, 10], [ms, 5]]) == {"anos": ["2024"], "aprovAno": [15.0]}

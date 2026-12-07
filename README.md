@@ -10,3 +10,5 @@ Lê automaticamente os números do **Painel FUST do BNDES** (Power BI público) 
 - `snippets/fust_bn_loader.js` — trecho que o HTML usa para ler o JSON
 
 Cada campo em `campos` do JSON indica `tipo` (`verificado` = consulta conferida com o HAR; `candidato` = consulta montada pelo esquema do modelo (ainda não vista no HAR), a validar) e `status` (`ok`, `erro`, `pendente`).
+
+Observação: `acessos` não é extraído (a única visual da HAR está filtrada por Emergências, 487.947); o HTML mantém o valor fixo.

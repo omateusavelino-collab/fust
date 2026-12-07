@@ -234,7 +234,13 @@ def q_porte():
 
 
 def p_porte(rows):
-    porte = sorted(({"n": r[1], "v": int(r[0])} for r in rows if r[1]), key=lambda x: -x["v"])
+    porte = []
+    for r in rows:                      # a ordem das colunas na resposta varia: acha o texto e o número
+        nome = next((x for x in r if isinstance(x, str)), None)
+        qtd = next((x for x in r if isinstance(x, (int, float))), None)
+        if nome and qtd is not None:
+            porte.append({"n": nome, "v": int(qtd)})
+    porte.sort(key=lambda x: -x["v"])
     tot = sum(x["v"] for x in porte)
     mpme = sum(x["v"] for x in porte if x["n"] in ("Micro", "Pequena", "Média"))
     return {"porte": porte, "mpme": mpme / tot if tot else None}
@@ -270,5 +276,4 @@ CAMPOS = [
     ("escolas", "verificado", q_escolas, p_escolas),
     ("rurais", "verificado", q_rurais, p_rurais),
     ("porte", "candidato", q_porte, p_porte),
-    ("acessos", "candidato", q_acessos, p_acessos),
 ]

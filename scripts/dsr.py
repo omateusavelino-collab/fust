@@ -9,6 +9,8 @@ from __future__ import annotations
 
 def decode(data: dict) -> list[list]:
     """data = results[i]['result']['data']  ->  lista de linhas (listas)."""
+    if not data.get("dsr", {}).get("DS"):
+        return []                         # consulta sem resultado
     ds = data["dsr"]["DS"][0]
     dicts = ds.get("ValueDicts", {})
     rows: list[list] = []
