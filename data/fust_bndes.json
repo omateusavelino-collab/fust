@@ -38,31 +38,13 @@
       560630582.35
     ],
     "agentes": 10,
-    "porte": [
-      {
-        "n": "Média",
-        "v": 28
-      },
-      {
-        "n": "Grande",
-        "v": 17
-      },
-      {
-        "n": "Pequena",
-        "v": 4
-      },
-      {
-        "n": "Micro",
-        "v": 2
-      }
-    ],
     "p1": 393213706.78,
     "p2": 2949787140.51,
     "semProv": 499124960.50999993,
     "km": 15135.413417999998,
     "lares": 781304.4475162418,
     "erbs": 618,
-    "favelas": 703,
+    "favelas": 702,
     "escolas": 3396,
     "rurais": 21
   },
@@ -339,10 +321,7 @@
     },
     "porte": {
       "tipo": "candidato",
-      "status": "ok",
-      "chaves": [
-        "porte"
-      ]
+      "status": "pendente"
     },
     "aprov_por_programa": {
       "tipo": "candidato",
@@ -359,42 +338,42 @@
       "chaves": []
     },
     "km": {
-      "tipo": "candidato",
+      "tipo": "verificado",
       "status": "ok",
       "chaves": [
         "km"
       ]
     },
     "lares": {
-      "tipo": "candidato",
+      "tipo": "verificado",
       "status": "ok",
       "chaves": [
         "lares"
       ]
     },
     "erbs": {
-      "tipo": "candidato",
+      "tipo": "verificado",
       "status": "ok",
       "chaves": [
         "erbs"
       ]
     },
     "favelas": {
-      "tipo": "candidato",
+      "tipo": "verificado",
       "status": "ok",
       "chaves": [
         "favelas"
       ]
     },
     "escolas": {
-      "tipo": "candidato",
+      "tipo": "verificado",
       "status": "ok",
       "chaves": [
         "escolas"
       ]
     },
     "rurais": {
-      "tipo": "candidato",
+      "tipo": "verificado",
       "status": "ok",
       "chaves": [
         "rurais"
@@ -402,8 +381,7 @@
     },
     "acessos": {
       "tipo": "candidato",
-      "status": "erro",
-      "erro": "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
+      "status": "pendente"
     }
   }
 }

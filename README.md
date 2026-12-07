@@ -9,4 +9,4 @@ Lê automaticamente os números do **Painel FUST do BNDES** (Power BI público) 
 - `.github/workflows/atualizar.yml` — execução diária (dias úteis) e commit automático do JSON
 - `snippets/fust_bn_loader.js` — trecho que o HTML usa para ler o JSON
 
-Cada campo em `campos` do JSON indica `tipo` (`verificado` = consulta conferida com o HAR; `candidato` = consulta montada pelo esquema do modelo, a validar) e `status` (`ok`, `erro`, `pendente`).
+Cada campo em `campos` do JSON indica `tipo` (`verificado` = consulta conferida com o HAR; `candidato` = consulta montada pelo esquema do modelo (ainda não vista no HAR), a validar) e `status` (`ok`, `erro`, `pendente`).

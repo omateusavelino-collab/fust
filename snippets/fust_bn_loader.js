@@ -9,7 +9,7 @@
     if (xhr.status !== 200) return;
     var d = JSON.parse(xhr.responseText);
     ['mun','prov','invest','aprov','contr','desemb','escolas','favelas','rurais','erbs',
-     'km','lares','acessos','agentes','p1','p2','semProv','anos','aprovAno','porte']
+     'km','lares','acessos','agentes','p1','p2','semProv','anos','aprovAno','porte','mpme']
       .forEach(function (k) { if (d.bn && d.bn[k] != null) BN[k] = d.bn[k]; });
     if (d.bn_uf   && Object.keys(d.bn_uf).length)   BN_UF   = d.bn_uf;
     if (d.bn_prov && Object.keys(d.bn_prov).length) BN_PROV = d.bn_prov;

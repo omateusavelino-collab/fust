@@ -142,16 +142,6 @@ def p_agentes(rows):
     return {"agentes": int(_escalar(rows))}
 
 
-def q_porte():
-    return _wi([sel(col("w", "Porte do Cliente Abreviado"), "Porte"),
-                sel(agg("w", "Cliente + Programa", DISTINCT), "Qtd")], group=True)
-
-
-def p_porte(rows):
-    return {"porte": sorted(({"n": r[0], "v": int(r[1])} for r in rows if r[0]),
-                            key=lambda x: -x["v"])}
-
-
 def q_aprov_prog():
     return _wi([sel(col("w", "Cliente Abreviado"), "Cliente"),
                 sel(col("w", "Programa (1 ou 2)"), "Programa"),
@@ -187,9 +177,14 @@ def p_invest_uf(rows):
     return {"_bn_uf": {r[0]: float(r[1]) for r in rows if r[0] and r[1]}}
 
 
-def _medida(ent, prop, chave, tipo=float):
+# ---- visuais copiados do HAR (filtros idênticos aos do painel) ----------------
+def _mapa_medida(ent, alias, prop, filtros, chave, tipo=float, fn=None):
+    """Medida/coluna de outra tabela + filtros em 'Operações - Mapa' (alias o)."""
     def q():
-        return query({"t": ent}, [sel(measure("t", prop), prop)], binding=scalar_binding(1))
+        expr = agg(alias, prop, fn) if fn is not None else measure(alias, prop)
+        return query({alias: ent, "o": MAPA}, [sel(expr, prop)],
+                     [where_in("o", c, v) for c, v in filtros] + [where_in("o", "Situação", SIT)],
+                     binding=scalar_binding(1))
 
     def p(rows):
         v = _escalar(rows)
@@ -197,9 +192,59 @@ def _medida(ent, prop, chave, tipo=float):
     return q, p
 
 
+CONECT = "Conectividade Prioritária "           # (sic) nome com espaço no modelo
+EXPANS = "Expansão de Redes "
+EMERG = "Responsividade a Emergências (emergencial)"
+_TRES_CONECT = ["Educação", "Favelas", "Rural"]
+_TRES_EXP = ["Banda Larga Fixa", "Banda Larga Móvel (4G e 5G)", "Infra de Banda Larga"]
+
+q_favelas, p_favelas = _mapa_medida("3 2 1 Favelas", "3", "ID Aglomerado Subnormal",
+                                    [(CONECT, ["Favelas"])], "favelas", int, fn=DISTINCT)
+q_escolas, p_escolas = _mapa_medida("Escolas", "e", "Escola(s)", [(CONECT, ["Educação"])], "escolas", int)
+q_rurais, p_rurais = _mapa_medida("Escolas", "e", "Municípios Rural(is) Prioritário(s)",
+                                  [(CONECT, ["Rural", "Educação"])], "rurais", int)
+q_km, p_km = _mapa_medida("Base Operações", "b", "Km de Fibra Óptica",
+                          [(EXPANS, ["Infra de Banda Larga"])], "km")
+q_lares, p_lares = _mapa_medida("Base Operações", "b", "Lar(es) Atendido(s)",
+                                [(EXPANS, ["Banda Larga Fixa"])], "lares")
+
+
+def q_erbs():
+    return query({"b": "Base Operações", "o": MAPA},
+                 [sel(measure("b", "ERBS 4G E 5G"), "ERBS 4G E 5G")],
+                 [{"Condition": {"Not": {"Expression": {"In": {
+                     "Expressions": [col("o", EXPANS)],
+                     "Values": [[{"Literal": {"Value": "'Banda Larga Fixa'"}}],
+                                [{"Literal": {"Value": "'Infra de Banda Larga'"}}]]}}}}},
+                  where_in("o", "Situação", SIT)], binding=scalar_binding(1))
+
+
+def p_erbs(rows):
+    return {"erbs": int(_escalar(rows))}
+
+
+# ---- porte dos provedores: mesma visual "Porte do Provedor" SEM o filtro da diretriz ----
+def q_porte():
+    return query({"p": "Provedores Apoiados", "o": MAPA},
+                 [sel(agg("p", "CNPJ do Cliente Final", DISTINCT), "Nº de Provedores"),
+                  sel(col("p", "Porte Empresa Abreviado"), "Porte Empresa Abreviado")],
+                 [where_in("o", "Situação", SIT)],
+                 binding={"Primary": {"Groupings": [{"Projections": [0, 1]}]},
+                          "DataReduction": {"DataVolume": 3, "Primary": {"Top": {}}}, "Version": 1})
+
+
+def p_porte(rows):
+    porte = sorted(({"n": r[1], "v": int(r[0])} for r in rows if r[1]), key=lambda x: -x["v"])
+    tot = sum(x["v"] for x in porte)
+    mpme = sum(x["v"] for x in porte if x["n"] in ("Micro", "Pequena", "Média"))
+    return {"porte": porte, "mpme": mpme / tot if tot else None}
+
+
+# ---- acessos: tabela "Municípios e Acessos BNDES" (a visual da HAR é filtrada por emergência) ----
 def q_acessos():
-    return query({"s": "Síntese"}, [sel(agg("s", "Acessos Apoiados", SUM), "Acessos")],
-                 binding=scalar_binding(1))
+    return query({"m": "Municípios e Acessos BNDES", "o": MAPA},
+                 [sel(agg("m", "Acessos", SUM), "Acessos Apoiados")],
+                 [where_in("o", "Situação", SIT)], binding=scalar_binding(1))
 
 
 def p_acessos(rows):
@@ -216,14 +261,14 @@ CAMPOS = [
     ("wi_totais", "candidato", q_wi_totais, p_wi_totais),
     ("aprov_por_ano", "candidato", q_aprov_data, p_aprov_data),
     ("agentes", "candidato", q_agentes, p_agentes),
-    ("porte", "candidato", q_porte, p_porte),
     ("aprov_por_programa", "candidato", q_aprov_prog, p_aprov_prog),
     ("invest_por_uf", "candidato", q_invest_uf, p_invest_uf),
-    ("km", "candidato", *_medida("Base Operações", "Km de Fibra Óptica", "km")),
-    ("lares", "candidato", *_medida("Base Operações", "Lar(es) Atendido(s)", "lares")),
-    ("erbs", "candidato", *_medida("Base Operações", "ERBS 4G E 5G", "erbs", int)),
-    ("favelas", "candidato", *_medida("Base Operações", "Favelas", "favelas", int)),
-    ("escolas", "candidato", *_medida("Escolas", "Escola(s)", "escolas", int)),
-    ("rurais", "candidato", *_medida("Escolas", "Municípios Rural(is) Prioritário(s)", "rurais", int)),
+    ("km", "verificado", q_km, p_km),
+    ("lares", "verificado", q_lares, p_lares),
+    ("erbs", "verificado", q_erbs, p_erbs),
+    ("favelas", "verificado", q_favelas, p_favelas),
+    ("escolas", "verificado", q_escolas, p_escolas),
+    ("rurais", "verificado", q_rurais, p_rurais),
+    ("porte", "candidato", q_porte, p_porte),
     ("acessos", "candidato", q_acessos, p_acessos),
 ]

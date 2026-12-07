@@ -40,6 +40,8 @@ def test_extracao_completa():
         raise RuntimeError("sem amostra")
     bn, _, _, st = extrair(run=fake, so="verificado")
     assert bn["mun"] == 1413 and bn["prov"] == 494
+    assert (bn["favelas"], bn["escolas"], bn["rurais"], bn["erbs"]) == (702, 3396, 21, 618)
+    assert round(bn["km"], 2) == 15135.41 and round(bn["lares"], 2) == 781304.45
     assert round(bn["invest"], 2) == 3502012720.60
     assert bn["munPorRegiao"]["Sul"] == 600
     assert bn["pontos"] == {"direto": 1263, "indireto": 270, "nr": 281}
@@ -47,6 +49,9 @@ def test_extracao_completa():
 
 
 def test_parsers_candidatos():
+    r = campos.p_porte([[349, "Média"], [289, "Pequena"], [15, "Grande"], [7, "Micro"]])
+    assert r["porte"][0] == {"n": "Média", "v": 349} and round(r["mpme"], 3) == 0.977
+    assert campos.p_acessos([[797212]]) == {"acessos": 797212}
     import datetime as dt
     ms = int(dt.datetime(2024, 5, 1, tzinfo=dt.timezone.utc).timestamp() * 1000)
     assert campos.p_aprov_data([[ms, 10], [ms, 5]]) == {"anos": ["2024"], "aprovAno": [15.0]}
