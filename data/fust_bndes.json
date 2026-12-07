@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "extraido_em": "2026-12-07T17:07:44+00:00",
+  "extraido_em": "2026-12-07T17:17:09+00:00",
   "fonte": {
     "nome": "Painel FUST — BNDES (Power BI)",
     "url": "https://app.powerbi.com/view?r=eyJrIjoiM2I5NDliYjktYTlmNy00ZDZmLTgwODYtOWIwYjZkOGZiOTA5IiwidCI6IjdlMjMyNGM2LTY5MjUtNDI3ZS1iNTZkLTRlNmVkYTE2NzUyYSJ9",
@@ -319,10 +319,6 @@
         "agentes"
       ]
     },
-    "porte": {
-      "tipo": "candidato",
-      "status": "pendente"
-    },
     "aprov_por_programa": {
       "tipo": "candidato",
       "status": "ok",
@@ -379,9 +375,15 @@
         "rurais"
       ]
     },
+    "porte": {
+      "tipo": "candidato",
+      "status": "erro",
+      "erro": "invalid literal for int() with base 10: 'Grande'"
+    },
     "acessos": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "erro",
+      "erro": "'DS'"
     }
   }
 }
