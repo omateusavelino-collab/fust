@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "extraido_em": "2026-12-07T16:51:58+00:00",
+  "fonte": {
+    "nome": "Painel FUST — BNDES (Power BI)",
+    "url": "https://app.powerbi.com/view?r=eyJrIjoiM2I5NDliYjktYTlmNy00ZDZmLTgwODYtOWIwYjZkOGZiOTA5IiwidCI6IjdlMjMyNGM2LTY5MjUtNDI3ZS1iNTZkLTRlNmVkYTE2NzUyYSJ9",
+    "atualizacao_modelo_pbi": "2026-11-10T18:46:59.843"
+  },
+  "bn": {
+    "mun": 1413,
+    "prov": 494,
+    "invest": 3502012720.5976534,
+    "munPorRegiao": {
+      "Sul": 600,
+      "Nordeste": 454,
+      "Sudeste": 420,
+      "Norte": 196,
+      "Centro-Oeste": 32
+    },
+    "pontos": {
+      "direto": 1263,
+      "indireto": 270,
+      "nr": 281
+    }
+  },
+  "bn_uf": {},
+  "bn_prov": {},
+  "campos": {
+    "municipios": {
+      "tipo": "verificado",
+      "status": "ok",
+      "chaves": [
+        "mun"
+      ]
+    },
+    "provedores": {
+      "tipo": "verificado",
+      "status": "ok",
+      "chaves": [
+        "prov"
+      ]
+    },
+    "investimento": {
+      "tipo": "verificado",
+      "status": "ok",
+      "chaves": [
+        "invest"
+      ]
+    },
+    "regioes": {
+      "tipo": "verificado",
+      "status": "ok",
+      "chaves": [
+        "munPorRegiao"
+      ]
+    },
+    "pontos_mapa": {
+      "tipo": "verificado",
+      "status": "ok",
+      "chaves": [
+        "pontos"
+      ]
+    },
+    "wi_totais": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "aprov_por_ano": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "agentes": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "porte": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "aprov_por_programa": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "invest_por_uf": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "km": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "lares": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "erbs": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "favelas": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "escolas": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "rurais": {
+      "tipo": "candidato",
+      "status": "pendente"
+    },
+    "acessos": {
+      "tipo": "candidato",
+      "status": "pendente"
+    }
+  }
+}
