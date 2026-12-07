@@ -1,0 +1,29 @@
+name: Atualizar dados do Painel FUST (BNDES)
+
+on:
+  schedule:
+    - cron: "0 11 * * 1-5"      # 08h (Brasília), dias úteis
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Testes offline (decodificador e consultas)
+        run: python tests/test_offline.py
+      - name: Extrair dados do Power BI
+        run: python scripts/fetch_fust.py
+      - name: Publicar se mudou
+        run: |
+          git config user.name  "fust-bot"
+          git config user.email "fust-bot@users.noreply.github.com"
+          git add data/fust_bndes.json
+          git diff --cached --quiet || git commit -m "dados: atualização automática $(date -u +%F)"
+          git push
