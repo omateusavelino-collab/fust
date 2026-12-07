@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "extraido_em": "2026-12-07T16:51:58+00:00",
+  "extraido_em": "2026-12-07T17:07:44+00:00",
   "fonte": {
     "nome": "Painel FUST — BNDES (Power BI)",
     "url": "https://app.powerbi.com/view?r=eyJrIjoiM2I5NDliYjktYTlmNy00ZDZmLTgwODYtOWIwYjZkOGZiOTA5IiwidCI6IjdlMjMyNGM2LTY5MjUtNDI3ZS1iNTZkLTRlNmVkYTE2NzUyYSJ9",
@@ -11,20 +11,272 @@
     "prov": 494,
     "invest": 3502012720.5976534,
     "munPorRegiao": {
-      "Sul": 600,
+      "Centro-Oeste": 32,
       "Nordeste": 454,
-      "Sudeste": 420,
       "Norte": 196,
-      "Centro-Oeste": 32
+      "Sudeste": 420,
+      "Sul": 600
     },
     "pontos": {
       "direto": 1263,
       "indireto": 270,
       "nr": 281
-    }
+    },
+    "aprov": 3343000847.289998,
+    "contr": 3035763572.879999,
+    "desemb": 1463910917.17,
+    "anos": [
+      "2023",
+      "2024",
+      "2025",
+      "2026"
+    ],
+    "aprovAno": [
+      225646869.67000002,
+      1483626513.56,
+      1073096881.7099999,
+      560630582.35
+    ],
+    "agentes": 10,
+    "porte": [
+      {
+        "n": "Média",
+        "v": 28
+      },
+      {
+        "n": "Grande",
+        "v": 17
+      },
+      {
+        "n": "Pequena",
+        "v": 4
+      },
+      {
+        "n": "Micro",
+        "v": 2
+      }
+    ],
+    "p1": 393213706.78,
+    "p2": 2949787140.51,
+    "semProv": 499124960.50999993,
+    "km": 15135.413417999998,
+    "lares": 781304.4475162418,
+    "erbs": 618,
+    "favelas": 703,
+    "escolas": 3396,
+    "rurais": 21
   },
-  "bn_uf": {},
-  "bn_prov": {},
+  "bn_uf": {
+    "AC": 609068.7799999999,
+    "AL": 9130286.445,
+    "AM": 6615359.69,
+    "AP": 22309975.375,
+    "BA": 400048157.02938586,
+    "CE": 494845064.93967414,
+    "DF": 365618.85,
+    "ES": 20499058.150000002,
+    "GO": 5891911.08,
+    "MA": 317319583.6163873,
+    "MG": 133427324.13927504,
+    "MS": 24709679.554699995,
+    "MT": 47486241.56,
+    "PA": 380758312.97211933,
+    "PB": 203716657.1602576,
+    "PE": 254460869.17621458,
+    "PI": 62214509.94480001,
+    "PR": 76551047.26900002,
+    "RJ": 88448814.34399992,
+    "RN": 118017085.80313946,
+    "RO": 3050001.920000001,
+    "RR": 1462475.4,
+    "RS": 370531359.7371999,
+    "SC": 241569664.65330023,
+    "SE": 19292835.8592,
+    "SP": 183849235.94649982,
+    "TO": 14832521.202499997
+  },
+  "bn_prov": {
+    "4J": [
+      2160000.0,
+      42120000.0
+    ],
+    "ACESSE": [
+      6400000.0,
+      3600000.0
+    ],
+    "ALGAR": [
+      0.0,
+      8737000.0
+    ],
+    "AMPERNET": [
+      500000.0,
+      9500000.0
+    ],
+    "AONET": [
+      0.0,
+      10000000.0
+    ],
+    "ARANET": [
+      10000000.0,
+      0.0
+    ],
+    "BRISANET": [
+      26500000.0,
+      533850000.0
+    ],
+    "CABONNET": [
+      0.0,
+      10000000.0
+    ],
+    "CLARO": [
+      0.0,
+      107567200.0
+    ],
+    "CLOUD": [
+      0.0,
+      10000000.0
+    ],
+    "COPREL": [
+      42385000.0,
+      44345000.0
+    ],
+    "DBUG": [
+      3140000.0,
+      6860000.0
+    ],
+    "FSF": [
+      0.0,
+      73800000.0
+    ],
+    "HE-NET": [
+      0.0,
+      30000000.0
+    ],
+    "HIGHLINE": [
+      0.0,
+      137918000.0
+    ],
+    "INTELBRAS": [
+      0.0,
+      200000000.0
+    ],
+    "INTERJATO": [
+      0.0,
+      25200000.0
+    ],
+    "ITI": [
+      3940138.38,
+      0.0
+    ],
+    "MEGA": [
+      30000000.0,
+      0.0
+    ],
+    "MHNET": [
+      55700000.0,
+      44300000.0
+    ],
+    "MOVTTEL": [
+      14037188.46,
+      0.0
+    ],
+    "N & K": [
+      67351000.0,
+      48864000.0
+    ],
+    "NIPTELECOM": [
+      0.0,
+      25566980.0
+    ],
+    "NORTE BRASIL": [
+      24081948.849999998,
+      0.0
+    ],
+    "ONN": [
+      0.0,
+      30838000.0
+    ],
+    "OSIRNET": [
+      18050000.0,
+      28950000.0
+    ],
+    "P4": [
+      0.0,
+      10000000.0
+    ],
+    "PADTEC": [
+      0.0,
+      30000000.0
+    ],
+    "PROXXIMA": [
+      0.0,
+      88500000.0
+    ],
+    "RAZAOINFO": [
+      0.0,
+      40000000.0
+    ],
+    "RIX": [
+      34360200.0,
+      0.0
+    ],
+    "SEMPRE": [
+      20000000.0,
+      0.0
+    ],
+    "SITECNET": [
+      0.0,
+      15400000.0
+    ],
+    "SUMICITY": [
+      0.0,
+      339965000.0
+    ],
+    "TECTODIGITAL": [
+      0.0,
+      150000000.0
+    ],
+    "TOLEDO": [
+      14360313.34,
+      0.0
+    ],
+    "ULTRAFIBER INFORMATICA": [
+      2930000.0,
+      7070000.0
+    ],
+    "UNIFIQUE": [
+      1160000.0,
+      110540000.0
+    ],
+    "VERO": [
+      0.0,
+      40000000.0
+    ],
+    "VIRTEX": [
+      4800000.0,
+      13500000.0
+    ],
+    "VOCE": [
+      538000.0,
+      9462000.0
+    ],
+    "WINITY": [
+      0.0,
+      13820000.0
+    ],
+    "WOMP": [
+      10819917.75,
+      0.0
+    ],
+    "ZAAZ": [
+      0.0,
+      131087000.0
+    ],
+    "ZAMIX": [
+      0.0,
+      19302000.0
+    ]
+  },
   "campos": {
     "municipios": {
       "tipo": "verificado",
@@ -63,55 +315,95 @@
     },
     "wi_totais": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "aprov",
+        "contr",
+        "desemb"
+      ]
     },
     "aprov_por_ano": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "anos",
+        "aprovAno"
+      ]
     },
     "agentes": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "agentes"
+      ]
     },
     "porte": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "porte"
+      ]
     },
     "aprov_por_programa": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "p1",
+        "p2",
+        "semProv"
+      ]
     },
     "invest_por_uf": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": []
     },
     "km": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "km"
+      ]
     },
     "lares": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "lares"
+      ]
     },
     "erbs": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "erbs"
+      ]
     },
     "favelas": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "favelas"
+      ]
     },
     "escolas": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "escolas"
+      ]
     },
     "rurais": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "ok",
+      "chaves": [
+        "rurais"
+      ]
     },
     "acessos": {
       "tipo": "candidato",
-      "status": "pendente"
+      "status": "erro",
+      "erro": "int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
     }
   }
 }
